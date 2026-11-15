@@ -1,61 +1,66 @@
-import { KeyRound, EyeOff, HardDrive, WifiOff } from "lucide-react";
+import type { Icon } from "@phosphor-icons/react";
+import { CloudSlash, EyeSlash, HardDrives, Info, Key } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/anim";
 import { SectionHeading } from "@/components/section-heading";
 
-const ITEMS = [
+const ITEMS: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: WifiOff,
+    icon: CloudSlash,
     title: "No cloud, no account",
-    text: "Clips go straight from one device to the other over your router. There is no ClipBoardSync server to send them to, and nothing to sign up for.",
+    text: "Clips go straight from one device to the other through your router. There is no ClipBoardSync server to send them to and nothing to sign up for.",
   },
   {
-    icon: KeyRound,
-    title: "Pairing you control",
-    text: "A new phone or computer must scan your QR code or enter your pairing code. Wrong guesses are rate limited, and you can remove any paired device or switch to open mode in Settings.",
+    icon: Key,
+    title: "Only devices you pair",
+    text: "A new phone or computer needs your QR code or pairing code. Wrong codes lock out after five tries, and you can remove any paired device in Settings.",
   },
   {
-    icon: EyeOff,
+    icon: EyeSlash,
     title: "Passwords stay put",
-    text: "Items that password managers mark as private are skipped by default, so they are never sent or saved to history.",
+    text: "Clips that password managers mark as private are skipped by default, so they are never sent or saved to history.",
   },
   {
-    icon: HardDrive,
+    icon: HardDrives,
     title: "You own the history",
-    text: "History and shared files live on your PC. Delete one clip, or clear everything, at any time. Files you remove are deleted too.",
+    text: "History and shared files live on your PC. Delete one clip or clear everything at any time, and removed files are deleted too.",
   },
 ];
 
 export function Privacy() {
   return (
-    <section id="privacy" className="scroll-mt-20 border-y border-border bg-bg-subtle py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-24 bg-bg-subtle px-4 py-20 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
+          id="privacy-title"
           eyebrow="Privacy"
-          title="Your clipboard holds your passwords, links and notes"
-          body="So ClipBoardSync keeps all of it between your own devices."
+          title="Your clipboard holds passwords, links and notes"
+          body="So ClipBoardSync keeps all of it between your own devices. The app makes no internet requests at all."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {ITEMS.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.05}>
-              <div className="flex h-full gap-5 rounded-2xl border border-border bg-surface p-7">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-success-tint text-success">
-                  <item.icon className="h-5 w-5" aria-hidden="true" />
+              <article className="flex h-full gap-4 rounded-2xl border border-border bg-surface p-6 sm:gap-6 sm:p-8">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-success-tint text-success">
+                  <item.icon size={20} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold text-text">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{item.text}</p>
+                  <h3 className="heading-6 text-text">{item.title}</h3>
+                  <p className="body-3 mt-2 text-text-secondary">{item.text}</p>
                 </div>
-              </div>
+              </article>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-8 max-w-3xl rounded-xl border border-border bg-surface px-5 py-4 text-center text-sm leading-relaxed text-text-secondary">
-            <strong className="font-semibold text-text">Good to know:</strong> traffic on your Wi-Fi is not
-            encrypted, so use ClipBoardSync on networks you trust, like your home or office Wi-Fi, rather than
-            public hotspots.
+          <p className="body-6 mx-auto mt-6 flex max-w-3xl gap-3 rounded-xl border border-border bg-surface p-4 text-text-secondary">
+            <Info size={20} className="shrink-0 text-text-faint" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold text-text">Good to know:</strong> traffic on your local network is
+              not encrypted. Use ClipBoardSync on networks you trust, like your home or office WiFi, rather than
+              public hotspots.
+            </span>
           </p>
         </Reveal>
       </div>

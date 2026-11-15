@@ -1,57 +1,62 @@
-import { Download, QrCode, ClipboardPaste } from "lucide-react";
+import type { Icon } from "@phosphor-icons/react";
+import { ClipboardText, DownloadSimple, QrCode } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/anim";
 import { SectionHeading } from "@/components/section-heading";
 import { QrMark } from "@/components/qr-mark";
 
-const STEPS = [
+const STEPS: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: Download,
+    icon: DownloadSimple,
     title: "Install and open it",
-    text: "Run the installer, or the portable version if you prefer. The app opens with a status card that says it is ready.",
+    text: "Run the installer or the portable version. The app opens with a status card that says sharing is on.",
   },
   {
     icon: QrCode,
     title: "Scan the code once",
-    text: "Click Connect device and point your phone's camera at the QR code. Your phone opens ClipBoardSync in its browser and pairs on its own.",
+    text: "Click Connect device and point your phone camera at the QR code. Your phone opens ClipBoardSync in its browser and pairs on its own.",
   },
   {
-    icon: ClipboardPaste,
+    icon: ClipboardText,
     title: "Copy and paste",
-    text: "Copy something on your PC and it shows up on your phone. Share from your phone and it lands on your PC, ready for Ctrl+V.",
+    text: "Copy on your PC and it appears on your phone. Share from your phone and it lands on your PC, ready for Ctrl+V.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
+          id="how-title"
           eyebrow="How it works"
-          title="Connected in under a minute"
-          body="Set it up once. After that your phone reconnects by itself whenever you are on the same Wi-Fi."
+          title="Set up once, then just copy"
+          body="After the first scan your phone reconnects by itself whenever it is on the same WiFi."
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-4 lg:grid-cols-3">
           {STEPS.map((step, i) => (
-            <Reveal key={step.title} delay={i * 0.07}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-tint text-primary">
-                    <step.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm font-semibold text-text-faint">Step {i + 1}</span>
-                </div>
-                <h3 className="mt-6 text-lg font-semibold text-text">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{step.text}</p>
-                {i === 1 && (
-                  <div className="mt-5 inline-block rounded-xl border border-border bg-white p-2">
-                    <QrMark className="h-20 w-20" />
+            <li key={step.title}>
+              <Reveal delay={i * 0.07} className="h-full">
+                <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-tint text-primary">
+                      <step.icon size={20} aria-hidden="true" />
+                    </span>
+                    <span className="caption-3 font-mono text-text-faint">Step {i + 1}</span>
                   </div>
-                )}
-              </div>
-            </Reveal>
+                  <h3 className="heading-6 mt-6 text-text">{step.title}</h3>
+                  <p className="body-3 mt-2 text-text-secondary">{step.text}</p>
+                  {i === 1 && (
+                    // outer rounded-xl (12) with 8px gap gives the code rounded-sm (4)
+                    <div className="mt-6 self-start rounded-xl border border-border bg-white p-2">
+                      <QrMark className="h-20 w-20 rounded-sm" />
+                    </div>
+                  )}
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

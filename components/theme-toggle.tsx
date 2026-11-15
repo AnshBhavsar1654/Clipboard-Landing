@@ -1,7 +1,7 @@
 "use client";
 
+import { Moon, Sun } from "@phosphor-icons/react/dist/ssr";
 import { useTheme } from "@/components/theme-provider";
-import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -10,11 +10,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="Toggle light and dark theme"
-      className="relative grid h-9 w-9 cursor-pointer place-items-center rounded-lg border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-raised hover:text-text"
+      aria-label={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg text-text-secondary transition-colors hover:bg-surface-raised hover:text-text active:scale-[0.98]"
     >
-      <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
-      <Moon className="h-4 w-4 dark:hidden" aria-hidden="true" />
+      <Sun size={18} className="hidden dark:block" aria-hidden="true" />
+      <Moon size={18} className="dark:hidden" aria-hidden="true" />
     </button>
   );
 }

@@ -1,86 +1,79 @@
+import type { Icon } from "@phosphor-icons/react";
 import {
-  ArrowLeftRight,
+  ArrowsLeftRight,
+  ClockCounterClockwise,
   Command,
-  FolderUp,
+  FolderSimple,
   Globe,
-  History,
-  MonitorSmartphone,
-} from "lucide-react";
+} from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/anim";
 import { SectionHeading } from "@/components/section-heading";
-import { cn } from "@/lib/utils";
 
-const FEATURES = [
+const FEATURES: { icon: Icon; title: string; text: string; span?: string; keys?: string[] }[] = [
   {
-    icon: ArrowLeftRight,
-    title: "Both directions, no tapping around",
-    text: "Anything you copy on the PC appears on your phone, and anything you send from the phone lands on the PC's clipboard. Text, links and images paste straight in. Files arrive in your Downloads folder and can be pasted into Explorer.",
+    icon: ArrowsLeftRight,
+    title: "Works in both directions",
+    text: "Copy on the PC and it shows up on your phone. Share from the phone and it lands on the PC clipboard, ready for Ctrl+V. Files can be pasted straight into Explorer.",
     span: "lg:col-span-2",
-    accent: true,
+    keys: ["Ctrl", "V"],
   },
   {
     icon: Globe,
     title: "Nothing to install on the phone",
-    text: "Your phone uses its browser. iPhone, Android, tablet or another computer all work.",
-    span: "",
+    text: "Your phone uses its browser. iPhone, Android, a tablet or another laptop all work.",
   },
   {
-    icon: History,
-    title: "History you can search",
-    text: "Find that link from yesterday with Ctrl+K. Pin the things you reuse, delete the things you don't, or clear everything in one click.",
-    span: "",
+    icon: ClockCounterClockwise,
+    title: "Find yesterday's link in seconds",
+    text: "Your last 200 clips stay searchable with Ctrl+K. Pin what you reuse, delete what you don't.",
+    keys: ["Ctrl", "K"],
   },
   {
     icon: Command,
-    title: "Quick paste from anywhere",
-    text: "Press Ctrl+Shift+V in any app to open a small picker, choose a clip, and it is pasted for you. ClipBoardSync keeps running from the tray when you close the window.",
-    span: "",
+    title: "Paste old clips into any app",
+    text: "Press Ctrl+Shift+V anywhere to open a small picker. Choose a clip and it is pasted for you.",
+    keys: ["Ctrl", "Shift", "V"],
   },
   {
-    icon: MonitorSmartphone,
-    title: "Light and dark",
-    text: "The app follows Windows by default, and can start with Windows if you choose that in the installer.",
-    span: "",
-  },
-  {
-    icon: FolderUp,
+    icon: FolderSimple,
     title: "Photos, files and whole folders",
-    text: "Drop files on the window to send them to your phone, or send from the phone with progress and cancel. Single files up to 2 GB, folders up to 1 GB, sent as a zip.",
-    span: "lg:col-span-3",
-    accent: true,
+    text: "Drop files on the window to send them. Single files up to 2 GB, folders up to 1 GB, with progress and cancel.",
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="scroll-mt-20 border-y border-border bg-bg-subtle py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
+          id="features-title"
           eyebrow="Features"
-          title="Small app, everything you reach for"
-          body="Built for the daily jobs: moving a link, a screenshot, a PDF or a snippet from one device to the other."
+          title="A small app for the things you move every day"
+          body="Links, screenshots, PDFs, addresses and codes. ClipBoardSync handles the daily jobs and stays out of the way in your tray."
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.05} className={f.span}>
-              <div
-                className={cn(
-                  "h-full rounded-2xl border p-7",
-                  f.accent ? "border-primary/25 bg-primary-tint/50" : "border-border bg-surface",
-                )}
-              >
-                <span
-                  className={cn(
-                    "grid h-11 w-11 place-items-center rounded-xl",
-                    f.accent ? "bg-primary text-primary-ink" : "bg-primary-tint text-primary",
-                  )}
-                >
-                  <f.icon className="h-5 w-5" aria-hidden="true" />
+              <article className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong sm:p-8">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-tint text-primary transition-transform duration-500 group-hover:-translate-y-0.5">
+                  <f.icon size={20} aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold text-text">{f.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{f.text}</p>
-              </div>
+                <h3 className="heading-6 mt-6 text-text">{f.title}</h3>
+                <p className="body-3 mt-2 text-text-secondary">{f.text}</p>
+                {f.keys && (
+                  <div className="mt-auto flex gap-1 pt-6" aria-hidden="true">
+                    {f.keys.map((k) => (
+                      <kbd
+                        key={k}
+                        className="caption-4 rounded-md border border-border bg-surface-raised px-2 py-1 font-mono text-text-secondary"
+                      >
+                        {k}
+                      </kbd>
+                    ))}
+                  </div>
+                )}
+              </article>
             </Reveal>
           ))}
         </div>

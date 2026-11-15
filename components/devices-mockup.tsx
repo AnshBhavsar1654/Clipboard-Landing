@@ -1,61 +1,44 @@
 "use client";
 
+import type { Icon } from "@phosphor-icons/react";
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Check,
   Copy,
   File as FileIcon,
   Files,
+  Gear,
   Image as ImageIcon,
-  LayoutList,
-  Link2,
+  LinkSimple,
+  ListBullets,
+  MagnifyingGlass,
   Minus,
-  Pin,
-  Search,
-  Settings,
+  PushPin,
   Square,
-  Type,
+  TextT,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/components/anim";
 
-const NAV = [
-  { label: "All", icon: LayoutList, count: "5", active: true },
-  { label: "Text & links", icon: Type, count: "3" },
+const NAV: { label: string; icon: Icon; count?: string; active?: boolean }[] = [
+  { label: "All", icon: ListBullets, count: "5", active: true },
+  { label: "Text and links", icon: TextT, count: "3" },
   { label: "Images", icon: ImageIcon, count: "1" },
   { label: "Files", icon: Files, count: "1" },
-  { label: "Pinned", icon: Pin },
+  { label: "Pinned", icon: PushPin },
 ];
 
 type Kind = "link" | "text" | "image" | "file";
 
-function Tile({ kind }: { kind: Kind }) {
-  const base = "flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg";
-  if (kind === "image")
-    return (
-      <span className={cn(base, "bg-gradient-to-br from-primary to-primary-tint")}>
-        <span className="h-3.5 w-3.5 rounded-full bg-warn" />
-      </span>
-    );
-  if (kind === "link")
-    return (
-      <span className={cn(base, "bg-primary-tint text-primary")}>
-        <Link2 className="h-4 w-4" aria-hidden="true" />
-      </span>
-    );
-  if (kind === "file")
-    return (
-      <span className={cn(base, "bg-warn-tint text-warn")}>
-        <FileIcon className="h-4 w-4" aria-hidden="true" />
-      </span>
-    );
-  return (
-    <span className={cn(base, "bg-surface-raised text-text-secondary")}>
-      <Type className="h-4 w-4" aria-hidden="true" />
-    </span>
-  );
-}
+const TILE: Record<Kind, { icon: Icon; className: string }> = {
+  link: { icon: LinkSimple, className: "bg-primary-tint text-primary" },
+  text: { icon: TextT, className: "bg-surface-raised text-text-secondary" },
+  image: { icon: ImageIcon, className: "bg-success-tint text-success" },
+  file: { icon: FileIcon, className: "bg-warn-tint text-warn" },
+};
 
 function Clip({
   kind,
@@ -70,26 +53,34 @@ function Clip({
   selected?: boolean;
   pinned?: boolean;
 }) {
+  const tile = TILE[kind];
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-xl border bg-surface px-3 py-2.5 transition-all duration-300",
-        selected ? "border-primary ring-4 ring-primary-tint" : "border-border",
+        "flex items-center gap-3 rounded-xl border bg-surface p-2 transition-colors duration-500",
+        selected ? "border-primary" : "border-border",
       )}
     >
-      <Tile kind={kind} />
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-medium text-text">{title}</p>
-        <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-faint">
-          {pinned && <Pin className="h-3 w-3 text-primary" aria-hidden="true" />}
+      {/* outer rounded-xl (12) minus 8px padding gives rounded-sm (4) */}
+      <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-sm", tile.className)}>
+        <tile.icon size={18} aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="body-5 truncate text-text">{title}</p>
+        <p className="caption-5 mt-0.5 flex items-center gap-1 truncate text-text-faint">
+          {pinned && <PushPin size={12} weight="fill" className="text-primary" aria-hidden="true" />}
           {meta}
         </p>
       </div>
-      {selected && (
-        <span className="hidden items-center gap-1.5 rounded-md bg-primary px-2 py-1 text-[11px] font-semibold text-primary-ink sm:inline-flex">
-          <Copy className="h-3 w-3" aria-hidden="true" /> Copy
-        </span>
-      )}
+      <span
+        className={cn(
+          "button-xsm hidden items-center gap-1 rounded-sm bg-primary px-2 py-1 text-primary-ink transition-opacity duration-300 sm:inline-flex",
+          selected ? "opacity-100" : "opacity-0",
+        )}
+        aria-hidden={!selected}
+      >
+        <Copy size={12} weight="bold" aria-hidden="true" /> Copy
+      </span>
     </div>
   );
 }
@@ -105,72 +96,79 @@ export function DevicesMockup() {
   }, [reduced]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] pb-10 pr-6 sm:pr-14">
+    <div
+      role="img"
+      aria-label="The ClipBoardSync window on a PC showing recent clips, next to a phone showing the same clips in its browser"
+      className="relative mx-auto w-full max-w-4xl pb-16 sm:pb-0 sm:pr-24"
+    >
       {/* Windows app window */}
-      <div className="shadow-card relative overflow-hidden rounded-2xl border border-border bg-bg">
-        <div className="flex h-9 items-center justify-between border-b border-border bg-surface pl-3.5 text-text-faint select-none">
-          <span className="text-xs font-medium text-text-secondary">ClipBoardSync</span>
-          <div className="flex items-center">
-            <span className="flex h-9 w-10 items-center justify-center"><Minus className="h-3 w-3" /></span>
-            <span className="flex h-9 w-10 items-center justify-center"><Square className="h-2.5 w-2.5" /></span>
-            <span className="flex h-9 w-10 items-center justify-center"><X className="h-3.5 w-3.5" /></span>
+      <div className="shadow-card relative overflow-hidden rounded-2xl border border-border bg-bg text-left">
+        <div className="flex h-10 items-center justify-between border-b border-border bg-surface pl-4 text-text-faint select-none">
+          <span className="caption-4 text-text-secondary">ClipBoardSync</span>
+          <div className="flex items-center" aria-hidden="true">
+            <span className="grid h-10 w-12 place-items-center"><Minus size={12} /></span>
+            <span className="grid h-10 w-12 place-items-center"><Square size={12} /></span>
+            <span className="grid h-10 w-12 place-items-center"><X size={14} /></span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-[148px_1fr]">
-          <aside className="hidden flex-col gap-3 border-r border-border bg-bg-subtle p-2.5 sm:flex">
-            <nav className="flex flex-col gap-0.5">
+        <div className="grid grid-cols-1 sm:grid-cols-[192px_1fr]">
+          <aside className="hidden flex-col gap-4 border-r border-border bg-bg-subtle p-3 sm:flex">
+            <div className="flex flex-col gap-0.5">
               {NAV.map((n) => (
                 <span
                   key={n.label}
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-medium",
-                    n.active ? "bg-surface text-text ring-1 ring-border" : "text-text-secondary",
+                    "caption-4 flex items-center gap-2 rounded-lg px-2 py-2",
+                    n.active ? "bg-surface text-text shadow-card" : "text-text-secondary",
                   )}
                 >
-                  <n.icon className={cn("h-3.5 w-3.5", n.active && "text-primary")} aria-hidden="true" />
+                  <n.icon size={16} className={cn(n.active && "text-primary")} aria-hidden="true" />
                   {n.label}
-                  {n.count && <span className="ml-auto text-[10px] text-text-faint">{n.count}</span>}
+                  {n.count && <span className="caption-5 ml-auto text-text-faint">{n.count}</span>}
                 </span>
               ))}
-            </nav>
-            <div className="mt-8 rounded-xl border border-border bg-surface p-2.5">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-text">
-                <span className="h-2 w-2 rounded-full bg-success ring-4 ring-success-tint" />
+            </div>
+            <div className="mt-6 rounded-xl border border-border bg-surface p-3">
+              <p className="caption-3 flex items-center gap-2 text-text">
+                <span className="h-2 w-2 rounded-full bg-success" />
                 Sharing on
               </p>
-              <p className="mt-1 text-[10.5px] leading-snug text-text-secondary">Your phone is connected.</p>
-              <span className="mt-2 flex h-7 items-center justify-center rounded-lg bg-primary text-[11px] font-semibold text-primary-ink">
+              <p className="caption-5 mt-1 text-text-secondary">Your phone is connected.</p>
+              {/* gap equals the outer radius, so the formula gives 0: keep the button radius unchanged */}
+              <span className="button-xsm mt-3 flex items-center justify-center rounded-sm bg-primary py-2 text-primary-ink">
                 Connect device
               </span>
             </div>
-            <span className="flex items-center gap-2 px-2 text-xs font-medium text-text-secondary">
-              <Settings className="h-3.5 w-3.5" aria-hidden="true" /> Settings
+            <span className="caption-4 flex items-center gap-2 px-2 text-text-secondary">
+              <Gear size={16} aria-hidden="true" /> Settings
             </span>
           </aside>
 
-          <div className="min-w-0 p-3">
-            <div className="mb-3 flex h-9 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-xs text-text-faint">
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="min-w-0 p-3 sm:p-4">
+            <div className="caption-5 mb-3 flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-text-faint">
+              <MagnifyingGlass size={16} aria-hidden="true" />
               Search your clips
-              <kbd className="ml-auto rounded-md border border-border bg-surface-raised px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
+              <kbd className="caption-4 ml-auto rounded-md border border-border bg-surface-raised px-2 font-mono">
+                Ctrl K
+              </kbd>
             </div>
-            <p className="px-1 pb-1.5 text-[11px] font-semibold text-text-faint">Today</p>
+            <p className="caption-3 px-1 pb-2 text-text-faint">Today</p>
             <div className="flex flex-col gap-2">
               <Clip
                 kind="link"
                 title={
                   <>
-                    <b className="font-semibold">github.com</b>
-                    <span className="text-text-secondary">/ClipBoardSync</span>
+                    <span className="font-semibold">docs.google.com</span>
+                    <span className="text-text-secondary">/spreadsheets/budget</span>
                   </>
                 }
                 meta="Link · Phone · just now"
                 selected={fromPhone}
               />
-              <Clip kind="text" title="Meeting notes: ship the new design today" meta="Text · This computer · 1 min ago" pinned />
-              <Clip kind="image" title="vacation_photo.jpg" meta="Image · Phone · 8 min ago · 2.4 MB" />
-              <Clip kind="file" title="Quarterly report.pdf" meta="File · Phone · 14 min ago · 332 KB" />
+              <Clip kind="text" title="Flight AI 2147 lands 18:35, terminal 2" meta="Text · This computer · 1 min ago" pinned selected={!fromPhone} />
+              <Clip kind="image" title="IMG_4182.jpg" meta="Image · Phone · 8 min ago · 2.4 MB" />
+              <Clip kind="file" title="Rental agreement.pdf" meta="File · This computer · 14 min ago · 332 KB" />
             </div>
           </div>
         </div>
@@ -178,46 +176,48 @@ export function DevicesMockup() {
         <AnimatePresence>
           {fromPhone && (
             <motion.div
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 sm:left-[58%]"
+              transition={{ duration: 0.5, ease: EASE }}
+              className="absolute bottom-4 left-0 right-0 z-10 flex justify-center sm:left-48"
             >
-              <span className="shadow-card inline-flex items-center gap-2 rounded-xl bg-text px-3.5 py-2 text-xs font-medium text-bg">
-                <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> Received from your phone
+              <span className="caption-4 inline-flex items-center gap-2 rounded-xl bg-text px-3 py-2 text-bg shadow-card">
+                <Check size={14} weight="bold" className="text-success" aria-hidden="true" />
+                Received from your phone
               </span>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Phone */}
-      <div className="shadow-card absolute bottom-0 right-0 w-[150px] rounded-[26px] border border-border-strong bg-surface p-1.5 sm:w-[170px]">
-        <div className="overflow-hidden rounded-[20px] border border-border bg-bg">
-          <div className="mx-auto mt-1.5 h-1 w-10 rounded-full bg-border-strong" />
-          <div className="p-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-text">ClipBoardSync</span>
-              <span className="flex items-center gap-1 text-[9px] font-medium text-success">
+      {/* Phone: outer rounded-3xl (24) with 8px gap gives inner rounded-2xl (16) */}
+      <div className="shadow-card absolute -bottom-4 right-4 w-48 rounded-3xl border border-border-strong bg-surface p-2 text-left sm:-bottom-12 sm:right-0 sm:w-56">
+        <div className="overflow-hidden rounded-2xl border border-border bg-bg">
+          <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-border-strong" />
+          <div className="p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="caption-3 truncate text-text">ClipBoardSync</span>
+              <span className="caption-4 flex items-center gap-1 text-success">
                 <span className="h-1.5 w-1.5 rounded-full bg-success" /> Connected
               </span>
             </div>
-            <div className="mt-2 flex flex-col gap-1.5">
+            <div className="mt-3 flex flex-col gap-2">
               <div
                 className={cn(
-                  "rounded-lg border p-2 transition-all duration-300",
+                  "rounded-lg border p-2 transition-colors duration-500",
                   !fromPhone ? "border-primary bg-primary-tint" : "border-border bg-surface",
                 )}
               >
-                <p className="truncate text-[10px] font-medium text-text">Meeting notes: ship the new…</p>
-                <p className="text-[8.5px] text-text-faint">{!fromPhone ? "Just now from your PC" : "From your PC"}</p>
+                <p className="caption-4 truncate text-text">Flight AI 2147 lands 18:35</p>
+                <p className="caption-5 text-text-faint">{!fromPhone ? "Just now from your PC" : "From your PC"}</p>
               </div>
               <div className="rounded-lg border border-border bg-surface p-2">
-                <p className="truncate text-[10px] font-medium text-text">github.com/ClipBoardSync</p>
-                <p className="text-[8.5px] text-text-faint">Sent from this phone</p>
+                <p className="caption-4 truncate text-text">docs.google.com/spread…</p>
+                <p className="caption-5 text-text-faint">Sent from this phone</p>
               </div>
             </div>
-            <div className="mt-2 grid h-7 place-items-center rounded-lg bg-primary text-[10px] font-semibold text-primary-ink">
+            <div className="button-xsm mt-3 grid place-items-center rounded-lg bg-primary py-2 text-primary-ink">
               Send a file
             </div>
           </div>
