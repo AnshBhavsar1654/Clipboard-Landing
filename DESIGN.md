@@ -1,65 +1,23 @@
-# ClipBoardSync Landing Page — Design System
+﻿# ClipBoardSync website design
 
-## Product Overview
+ClipBoardSync is a Windows utility for sharing your clipboard over your own network. Put the Windows download and the real interfaces within the first desktop viewport.
 
-This repo is the **marketing landing page** for ClipBoardSync, a lightweight clipboard utility that shares text, images and files between a Windows PC and any phone over the local WiFi network.
+## Composition
 
-One offer, one audience, one action: **download the free Windows app**.
+- Use a normal header with a shared content edge, a rule below it and a compact download link.
+- Set the hero in two columns. Put the headline and download on the left. Stage genuine Windows and phone captures on a solid cobalt field on the right. Each device has a caption. The open space between the devices gives the two interfaces a clear reading order.
+- Follow the hero with a browser-only transfer demo. Compose its two endpoints around the send action. Use the same text, image and file vocabulary as the app.
+- Organize the product tour around three tasks. Alternate the visual alignment and use full-width rules to separate the stories.
+- Give setup its own numbered sequence. Follow it with a simple local-network diagram and the LAN encryption disclosure. Close with a divider-based FAQ, release rows and a compact footer.
 
----
+## Visual system
 
-## Source of truth
+Use Geist throughout and Geist Mono for shortcuts, version numbers and step indices. Hero type caps at 72px with a compact line height. Body copy runs at 16–18px. Align major sections to a 1200px content width with gutters that scale down on mobile.
 
-The visual and copy rules come from the project skill at
-[`.claude/skills/landing-page-design/SKILL.md`](./.claude/skills/landing-page-design/SKILL.md).
-Read it before touching the UI. This file only records the project specific decisions.
+The base palette is paper (#F8F7F4), white (#FFFFFF), ink (#191919), secondary ink (#5A5A60) and cobalt (#3459D4). Dark mode uses neutral grays and a lighter cobalt for readable links and controls. Reserve green and amber for functional states. Use thin dividers and 6–10px control corners. The phone frame and depth on product windows are part of the product presentation.
 
-* **Font:** Geist (Geist Mono only for keys, addresses and step numbers). No italics, nothing bolder than semibold.
-* **Icons:** Phosphor (`@phosphor-icons/react/dist/ssr`). Do not add Lucide or Material icons.
-* **Text styles:** defined once in `app/globals.css` as utilities (`heading-1` … `caption-5`, plus `body-7` = 18px regular for large subheadings). Never use loose `text-*` plus `font-*` pairs or arbitrary sizes.
-* **Spacing:** only 0, 0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24 Tailwind units.
-* **Buttons:** `btn btn-primary button-md` (8px by 12px padding). `btn-secondary` exists for rare secondary actions.
-* **Motion:** the default transition curve is `cubic-bezier(0.22,1,0.36,1)` at 300ms (set in `@theme`). Scroll reveals rise 32px over 700ms (`components/anim.tsx`).
-* **Copy:** sentence case, no hyphens (write "WiFi"), no filler words.
-* **Only true claims.** Every number must match the app: 2 GB per file, 1 GB per folder, 200 clip history, five wrong codes lock out, Windows 10 and 11, plain HTTP on the LAN (say so). No testimonials, user counts or license claims until they are real.
+## Interaction and content
 
----
+Use native disclosure controls where they fit. Keep keyboard focus visible. Motion belongs to state changes the visitor initiates. Captures use sample-only data and a visibly redacted pairing code. The screenshot guide records the intended states and asset dimensions. The demo is a separate, clearly labeled simulation, with no external transmission or clipboard reads.
 
-## Color tokens
-
-Dark backgrounds use only the approved neutrals (`#000000 #181818 #1F1F1F #272727 #313131 #131209`). No background gradients; the only gradient is the hero heading text.
-
-| Token | Light | Dark | Usage |
-|-------|-------|------|-------|
-| `--bg` | `#fafafa` | `#181818` | Page background |
-| `--bg-subtle` | `#f4f4f5` | `#131209` | Privacy section, footer |
-| `--surface` | `#ffffff` | `#1f1f1f` | Cards, panels, mockups |
-| `--surface-raised` | `#f4f4f5` | `#272727` | Nested panels, hover, icon chips |
-| `--surface-overlay` | `#e9e9eb` | `#313131` | Disabled fills |
-| `--border` | `#e4e4e7` | `#2e2e2e` | Hairlines |
-| `--text` | `#0a0a0a` | `#f5f5f5` | Headings, primary text |
-| `--text-secondary` | `#55555e` | `#a8a8ad` | Body copy |
-| `--text-faint` | `#85858f` | `#75757b` | Captions |
-| `--primary` | `#4a63e7` | `#7d92ff` | Buttons, accents (`--primary-ink` for text on it) |
-| `--success` | `#138a5b` | `#4cd698` | Connected, safe |
-| `--warn` | `#a15c07` | `#f0b24a` | File tiles |
-
----
-
-## Page structure
-
-Single route `/` (layout A, classic hero plus sections):
-
-1. **Nav** (`nav.tsx`): floating blurred bar, scroll spy for the current section, animated menu icon, full height mobile panel with staggered links.
-2. **Hero** (`hero.tsx`, `devices-mockup.tsx`): gradient headline, subhead, one Download CTA, proof line, animated window and phone mockup.
-3. **Problem** (`problem.tsx`): the usual workaround versus ClipBoardSync.
-4. **Features** (`features.tsx`): five benefit cards.
-5. **Tagline reveal** (`tagline-reveal.tsx`): three line statement, words light up one at a time on scroll.
-6. **How it works** (`how-it-works.tsx`): install, scan once, copy and paste.
-7. **Two computers** (`two-computers.tsx`): PC to PC linking with the Connect dialog preview.
-8. **Privacy** (`privacy.tsx`): pairing, no cloud, private clips skipped, local history, plus the honest "LAN traffic is not encrypted" note.
-9. **FAQ** (`faq.tsx`, copy in `lib/faqs.ts`): accordion, also emitted as FAQPage JSON LD.
-10. **Download** (`download-cta.tsx`): same CTA as the hero, release details from GitHub, risk reversal.
-11. **Footer** (`footer.tsx`): links and Privacy policy / Terms modals (`legal-modal.tsx`).
-
-Also: `app/not-found.tsx` (branded 404), `app/opengraph-image.tsx` (social card), skip to content link in `app/layout.tsx`.
+Check claims against the application source and public release assets. Describe the LAN traffic as unencrypted and explain how privacy markers affect password clips. Derive version numbers, sizes and download links from GitHub.

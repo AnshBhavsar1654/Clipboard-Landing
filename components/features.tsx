@@ -1,83 +1,53 @@
-import type { Icon } from "@phosphor-icons/react";
-import {
-  ArrowsLeftRight,
-  ClockCounterClockwise,
-  Command,
-  FolderSimple,
-  Globe,
-} from "@phosphor-icons/react/dist/ssr";
-import { Reveal } from "@/components/anim";
-import { SectionHeading } from "@/components/section-heading";
-
-const FEATURES: { icon: Icon; title: string; text: string; span?: string; keys?: string[] }[] = [
-  {
-    icon: ArrowsLeftRight,
-    title: "Works in both directions",
-    text: "Copy on the PC and it shows up on your phone. Share from the phone and it lands on the PC clipboard, ready for Ctrl+V. Files can be pasted straight into Explorer.",
-    span: "lg:col-span-2",
-    keys: ["Ctrl", "V"],
-  },
-  {
-    icon: Globe,
-    title: "Nothing to install on the phone",
-    text: "Your phone uses its browser. iPhone, Android, a tablet or another laptop all work.",
-  },
-  {
-    icon: ClockCounterClockwise,
-    title: "Find yesterday's link in seconds",
-    text: "Your last 200 clips stay searchable with Ctrl+K. Pin what you reuse, delete what you don't.",
-    keys: ["Ctrl", "K"],
-  },
-  {
-    icon: Command,
-    title: "Paste old clips into any app",
-    text: "Press Ctrl+Shift+V anywhere to open a small picker. Choose a clip and it is pasted for you.",
-    keys: ["Ctrl", "Shift", "V"],
-  },
-  {
-    icon: FolderSimple,
-    title: "Photos, files and whole folders",
-    text: "Drop files on the window to send them. Single files up to 2 GB, folders up to 1 GB, with progress and cancel.",
-  },
-];
+import Image from "next/image";
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          id="features-title"
-          eyebrow="Features"
-          title="A small app for the things you move every day"
-          body="Links, screenshots, PDFs, addresses and codes. ClipBoardSync handles the daily jobs and stays out of the way in your tray."
-        />
-
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.05} className={f.span}>
-              <article className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong sm:p-8">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-tint text-primary transition-transform duration-500 group-hover:-translate-y-0.5">
-                  <f.icon size={20} aria-hidden="true" />
-                </span>
-                <h3 className="heading-6 mt-6 text-text">{f.title}</h3>
-                <p className="body-3 mt-2 text-text-secondary">{f.text}</p>
-                {f.keys && (
-                  <div className="mt-auto flex gap-1 pt-6" aria-hidden="true">
-                    {f.keys.map((k) => (
-                      <kbd
-                        key={k}
-                        className="caption-4 rounded-md border border-border bg-surface-raised px-2 py-1 font-mono text-text-secondary"
-                      >
-                        {k}
-                      </kbd>
-                    ))}
-                  </div>
-                )}
-              </article>
-            </Reveal>
-          ))}
+    <section className="section tour" id="features" aria-labelledby="features-title">
+      <h2 className="tour-title" id="features-title">A closer look at ClipBoardSync.</h2>
+      <article className="showcase">
+        <div className="showcase-copy">
+          <h3>Find what you copied.</h3>
+          <p>Go back to a link, address or note without copying it again. Search up to 25 recent clips in the app and pin items you want to keep handy.</p>
+          <dl className="shortcut-list">
+            <div><dt>Search your clips</dt><dd><kbd>Ctrl</kbd><kbd>K</kbd></dd></div>
+            <div><dt>Open quick paste from another app</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>V</kbd></dd></div>
+          </dl>
         </div>
-      </div>
+        <figure className="tour-visual history-visual">
+          <Image className="product-shot history-shot" src="/product/history.webp" alt="Windows clipboard history filtered by a search for north"
+            width={1800} height={1020} sizes="(max-width: 760px) 90vw, 580px" />
+          <Image className="product-shot quick-shot" src="/product/quick-paste.webp" alt="Quick-paste picker showing recent clips in a compact window"
+            width={1120} height={760} sizes="(max-width: 760px) 58vw, 320px" />
+          <figcaption>Searchable history and the quick-paste picker</figcaption>
+        </figure>
+      </article>
+      <article className="showcase showcase-reverse">
+        <div className="showcase-copy">
+          <h3>More than text.</h3>
+          <p>Send screenshots, photos and documents in either direction. Drag a file or folder onto the Windows app, or choose one in the phone browser and follow its upload progress.</p>
+          <dl className="limit-list">
+            <div><dt>Single file</dt><dd>Up to 2 GB</dd></div>
+            <div><dt>Folder</dt><dd>Up to 1 GB</dd></div>
+          </dl>
+        </div>
+        <figure className="tour-visual transfer-visual">
+          <Image className="product-shot" src="/product/transfer.webp" alt="The phone browser showing a file upload in progress"
+            width={700} height={744} sizes="(max-width: 760px) 83vw, 450px" />
+          <figcaption>Uploading a document from the phone browser</figcaption>
+        </figure>
+      </article>
+      <article className="showcase">
+        <div className="showcase-copy">
+          <h3>Two PCs can share a clipboard.</h3>
+          <p>Run ClipBoardSync on both Windows computers. Pick a nearby PC or enter its address, then use the pairing code on that computer. Your clips and files can now travel both ways.</p>
+          <p>The app keeps sharing from the Windows system tray when you close the main window.</p>
+        </div>
+        <figure className="tour-visual peer-visual">
+          <Image className="product-shot" src="/product/pc-pairing.webp" alt="The Windows pairing dialog with Another computer selected"
+            width={1280} height={1034} sizes="(max-width: 760px) 83vw, 550px" />
+          <figcaption>The Windows pairing dialog</figcaption>
+        </figure>
+      </article>
     </section>
   );
 }

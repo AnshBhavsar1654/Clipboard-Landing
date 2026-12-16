@@ -1,51 +1,35 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const alt = "ClipBoardSync: copy on your PC, paste on your phone";
+export const alt = "ClipBoardSync shares your clipboard between Windows and your phone over Wi-Fi.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const icon = await readFile(path.join(process.cwd(), "public", "icon.png"));
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: 96,
-          background: "#181818",
-          color: "#f5f5f5",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 32, fontWeight: 600 }}>
-          <div style={{ width: 48, height: 48, borderRadius: 12, background: "#7d92ff" }} />
+    <div style={{ display: "flex", width: "100%", height: "100%", background: "#f8f7f4", color: "#191919", padding: 68, gap: 42 }}>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 27 }}>
+          {/* ImageResponse renders this markup on the server. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`data:image/png;base64,${icon.toString("base64")}`} alt="" width={42} height={42} />
           ClipBoardSync
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            marginTop: 48,
-            fontSize: 96,
-            fontWeight: 600,
-            lineHeight: 1,
-            letterSpacing: -3,
-            backgroundImage: "linear-gradient(to right, #ffffff, #9b9b9b)",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
-        >
-          <span>Copy on your PC.</span>
-          <span>Paste on your phone.</span>
+        <div style={{ display: "flex", fontSize: 76, fontWeight: 600, lineHeight: 1.06, letterSpacing: -3, marginTop: 34 }}>
+          Your clipboard. Across your devices.
         </div>
-        <div style={{ marginTop: 40, fontSize: 32, color: "#a8a8ad" }}>
-          Free for Windows. No cloud, no account, no phone app.
+        <div style={{ display: "flex", fontSize: 26, color: "#5a5a60", marginTop: 26 }}>
+          Text, photos and files over your own Wi-Fi.
         </div>
       </div>
-    ),
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column", width: 330, gap: 27, borderRadius: 10, background: "#2e4dbd", color: "#fff" }}>
+        <div style={{ display: "flex", border: "2px solid #bfcafe", borderRadius: 8, padding: "20px 38px", fontSize: 27 }}>Windows PC</div>
+        <span style={{ fontSize: 46, lineHeight: 1 }}>↕</span>
+        <div style={{ display: "flex", border: "2px solid #bfcafe", borderRadius: 8, padding: "20px 34px", fontSize: 27 }}>Phone browser</div>
+      </div>
+    </div>,
     size,
   );
 }

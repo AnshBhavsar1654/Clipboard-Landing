@@ -1,65 +1,24 @@
-# ClipBoardSync Landing Page
+# ClipBoardSync website
 
-Marketing landing page for [ClipBoardSync](../ClipBoardSync) — a real-time
-cross-device clipboard bridge for your PC and phone over your own Wi-Fi.
+The product site and Windows download page for [ClipBoardSync](https://github.com/AnshBhavsar1654/Clipboard-Sync), built with Next.js App Router, TypeScript, Tailwind CSS v4, Geist and Phosphor icons.
 
-Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4** and
-**framer-motion**. Single scrollable page: explain the product, build trust
-(private / local / free), and drive the download.
+## Run locally
 
-> Read [`DESIGN.md`](./DESIGN.md) before touching the UI — it documents the
-> design system, section structure, mockups, and AI implementation rules.
-
-## Getting started
-
-```bash
-npm install
-cp .env.example .env.local   # set NEXT_PUBLIC_GITHUB_REPO
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000. Run `npm run lint`, `npx tsc --noEmit` and `npm run build` before shipping.
 
-## Environment variables
+## Deployment
 
-| Variable                    | Purpose                                                        |
-| --------------------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_GITHUB_REPO`   | `"owner/repo"` hosting the releases. Drives version/size/URL.  |
-| `NEXT_PUBLIC_SITE_URL`      | Canonical domain for metadata, `robots.txt`, and `sitemap.xml`.|
+The site can run on Vercel or any Next.js host that supports server-side revalidation. Set `NEXT_PUBLIC_SITE_URL` if deploying to a domain other than `https://clipsync.app`. That setting determines metadata, sitemap and robots URLs. `NEXT_PUBLIC_GITHUB_REPO` is optional and defaults to the official `AnshBhavsar1654/Clipboard-Sync` repository.
 
-If the repo is not configured, the page renders with placeholder download info
-and never breaks the build.
+The homepage reads GitHub’s latest public release. The changelog fetches up to ten public releases. Both requests revalidate hourly. If GitHub is unavailable, the site can link visitors to the public releases page without displaying an unverified version or executable.
 
-## Download integration
+Attach `ClipBoardSync-Setup-<version>.exe` for the installer and `ClipBoardSync.exe` for the portable application when publishing a release. The site renders each independently and displays a SHA-256 checksum when the GitHub asset API publishes a digest. No tokens or manual asset URLs are needed.
 
-`lib/release.ts` fetches the latest release from the GitHub API
-(`/repos/{owner}/{repo}/releases/latest`), picks the `ClipBoardSync` installer (`.exe`)
-asset, and exposes version / size / download URL / release date. The fetch is
-cached for 1 hour (ISR). See [`DESIGN.md`](./DESIGN.md#download-integration).
+## Design and product imagery
 
-## Project structure
-
-```
-app/                 Routes, layout, metadata (page.tsx, layout.tsx, globals.css, robots.ts, sitemap.ts)
-components/          Section components (nav, hero, devices-mockup, features, faq, download-cta, …)
-lib/                 release.ts (GitHub API), format.ts, site.ts, utils.ts
-public/              Logo / favicon assets
-```
-
-## Scripts
-
-```bash
-npm run dev      # development server (Turbopack)
-npm run build    # production build
-npm run start    # serve the production build
-npm run lint     # ESLint
-```
-
-## Deploy
-
-Deploys to [Vercel](https://vercel.com) with zero config. Set the two
-environment variables above in the Vercel project settings.
-
-To publish a new app version: tag a release on the GitHub repo and attach
-`dist/ClipBoardSync.exe` (built via `python build_exe.py` in the ClipBoardSync
-repo). The landing page picks it up within an hour.
+See [DESIGN.md](./DESIGN.md) for composition and copy guidelines. See [the screenshot guide](./PRODUCT-SCREENSHOTS.md) for the asset inventory and capture steps. The Windows and phone screenshots use the real ClipBoardSync interfaces with sample data. The transfer demo is a separate, in-browser simulation.

@@ -1,38 +1,53 @@
+import { ISSUES_URL } from "@/lib/site";
+
 export const FAQS = [
   {
-    q: "Do I need internet to use it?",
-    a: "No. Your devices only need to be on the same WiFi or network. Sharing keeps working even when the internet is down.",
+    q: "Which versions of Windows are supported?",
+    a: "ClipBoardSync supports Windows 10 and 11. Its desktop window requires Microsoft Edge WebView2, which is included with Windows 11 and most up-to-date Windows 10 PCs.",
   },
   {
-    q: "Do I have to install an app on my phone?",
-    a: "No. Scan the QR code and ClipBoardSync opens in your phone's browser. It works on iPhone and Android, and you can reopen it any time from the same address.",
+    q: "Does it need an internet connection?",
+    a: "Download the app first. After that, sharing works offline when both devices can reach each other on the same local network.",
   },
   {
-    q: "Is it safe? Who can see my clips?",
-    a: "Clips never go to a cloud server. Only devices you have paired can connect, and a new device needs your QR code or pairing code. Traffic on a local network is not encrypted, so use it on WiFi you trust.",
+    q: "Do I need an app on my phone?",
+    a: "No. Scan the QR code in the Windows app and open the link in your phone’s browser.",
   },
   {
-    q: "Will it copy my passwords?",
-    a: "Not by default. Clips that password managers mark as private are skipped. You can change this in Settings under Privacy.",
+    q: "Does the phone browser need to stay open?",
+    a: "Keep the ClipBoardSync page open while sharing. A browser can suspend it when you switch apps or lock the phone. Reopen the page to reconnect and see recent shared items.",
   },
   {
-    q: "Can I connect two computers?",
-    a: "Yes. Open Connect device, choose Another computer, pick the other PC or type its address, and enter the pairing code it shows. The two PCs then share clips and files both ways.",
+    q: "Why do I have to tap Copy on my phone?",
+    a: "The app serves the phone page over local HTTP. Browsers restrict clipboard access on those pages, so ClipBoardSync can show an incoming clip and offer Copy instead of writing to your phone’s clipboard in the background. If copying is blocked, you can select the text and use the browser’s copy command.",
   },
   {
-    q: "Which Windows versions are supported?",
-    a: "Windows 10 and 11. The window uses Microsoft Edge WebView2, which comes with Windows 11 and most updated Windows 10 PCs.",
+    q: "Can I connect two Windows computers?",
+    a: "Yes. Run ClipBoardSync on both, then choose Another computer under Connect device. Pick a nearby PC or enter its address and port, then enter the code from the other PC’s Phone tab.",
   },
   {
-    q: "Is there a size limit for files?",
-    a: "Single files can be up to 2 GB. Folders are sent as a zip of up to 1 GB. Anything larger is skipped with a clear message instead of failing silently.",
+    q: "What are the file and folder limits?",
+    a: "The single-file cap is 2 GB. Phone folder uploads are limited to 1 GB of input, and folders shared through the Windows app are limited to a 1 GB ZIP. On Windows, incoming files larger than 50 MB are skipped for automatic download by default. You can change that threshold in Settings.",
   },
   {
-    q: "My phone can't connect. What should I check?",
-    a: "Make sure both devices are on the same WiFi, then allow ClipBoardSync through Windows Firewall for private networks. In Settings, Check connection shows the address your phone should open.",
+    q: "What’s the difference between installer and portable?",
+    a: "The setup executable installs the app and offers shortcuts and optional startup with Windows. The portable ClipBoardSync.exe runs directly. Both can store settings and history on the PC. Available builds are listed in Downloads.",
   },
   {
-    q: "Is it free?",
-    a: "Yes. There is no account, no subscription and no ads.",
+    q: "What if Windows Firewall blocks my phone?",
+    a: "Check that both devices are on the same private network. If Windows Firewall is blocking ClipBoardSync, allow the app on private networks and scan the app’s current QR code again. Guest Wi-Fi can block connections between devices.",
   },
-];
+  {
+    q: "What if I see a Windows SmartScreen warning?",
+    a: "Windows may show a reputation warning for a download from GitHub. Check that you downloaded from the official release and compare the SHA-256 checksum when available. If you cannot verify the file or you are on a managed PC, consult your administrator before running it.",
+  },
+  {
+    q: "Can someone on my network read my clipboard traffic?",
+    a: "The app requires pairing for phones and linked PCs. Local network traffic is unencrypted, so use ClipBoardSync only on trusted private networks.",
+  },
+  {
+    q: "How do I report a bug or request a feature?",
+    a: "Open an issue on GitHub. Include your app version, Windows version and what you were doing when it happened. Leave out clipboard contents, pairing codes and other private data.",
+    url: ISSUES_URL,
+  },
+] as const;

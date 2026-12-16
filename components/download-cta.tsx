@@ -1,79 +1,60 @@
-import { Check, DownloadSimple, GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { formatBytes, formatDate } from "@/lib/format";
-import type { ReleaseInfo } from "@/lib/release";
-import { Reveal } from "@/components/anim";
+import type { DownloadAsset, ReleaseInfo } from "@/lib/release";
+import { ISSUES_URL, RELEASES_URL, WINDOWS_REQUIREMENTS } from "@/lib/site";
 
-interface DownloadCtaProps {
-  release: ReleaseInfo;
-  githubRepo?: string;
+function DownloadRow({ title, description, asset }: {
+  title: string;
+  description: string;
+  asset: DownloadAsset;
+}) {
+  return (
+    <div className="download-row">
+      <div>
+        <h3>{title}</h3>
+        <p>{description} <span className="download-size">{formatBytes(asset.size)}</span></p>
+      </div>
+      <a href={asset.url} className="button button-primary" aria-label={`Download ${title}, ${formatBytes(asset.size)}`}>
+        <ArrowDown size={18} aria-hidden="true" /> Download
+      </a>
+      {asset.sha256 && (
+        <details className="checksum">
+          <summary>SHA-256 checksum</summary>
+          <code>{asset.sha256}</code>
+        </details>
+      )}
+    </div>
+  );
 }
 
-const REASSURANCE = ["Free, no account, no ads", "Portable version if you prefer not to install", "Uninstall from Windows Settings any time"];
-
-export function DownloadCta({ release, githubRepo }: DownloadCtaProps) {
-  const details = [
-    `Version ${release.version}`,
-    release.size ? formatBytes(release.size) : null,
-    release.publishedAt ? `Released ${formatDate(release.publishedAt)}` : null,
-    "Windows 10 and 11",
-  ].filter(Boolean);
-
+export function DownloadCta({ release }: { release: ReleaseInfo | null }) {
   return (
-    <section id="download" aria-labelledby="download-title" className="scroll-mt-24 px-4 pb-20 sm:px-6 sm:pb-24">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="shadow-card rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-16 sm:py-20">
-            <h2 id="download-title" className="heading-4 mx-auto max-w-2xl text-text sm:heading-2">
-              Share your first clip
-              <br />
-              in a minute
-            </h2>
-            <p className="body-3 mx-auto mt-4 max-w-xl text-text-secondary sm:body-7">
-              Install it, scan the code with your phone and start copying.
-            </p>
-
-            <div className="mt-8 flex flex-col items-center gap-4">
-              {release.url ? (
-                <a href={release.url} className="btn btn-primary button-md shadow-card">
-                  <DownloadSimple size={18} weight="bold" aria-hidden="true" />
-                  Download for Windows
-                </a>
-              ) : (
-                <span
-                  role="link"
-                  aria-disabled="true"
-                  className="btn button-md cursor-not-allowed bg-surface-overlay text-text-faint active:scale-100"
-                >
-                  <DownloadSimple size={18} weight="bold" aria-hidden="true" />
-                  Download coming soon
-                </span>
-              )}
-
-              <p className="caption-2 text-text-faint">{details.join(" · ")}</p>
-
-              <ul className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:gap-6">
-                {REASSURANCE.map((r) => (
-                  <li key={r} className="caption-1 flex items-center gap-2 text-text-secondary">
-                    <Check size={14} weight="bold" className="text-success" aria-hidden="true" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-
-              {githubRepo && (
-                <a
-                  href={`https://github.com/${githubRepo}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="caption-1 mt-2 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-text-secondary transition-colors hover:text-text"
-                >
-                  <GithubLogo size={16} aria-hidden="true" />
-                  View releases on GitHub
-                </a>
-              )}
-            </div>
+    <section className="section downloads" id="download" aria-labelledby="download-title">
+      <div className="download-heading">
+        <h2 id="download-title">Download for Windows</h2>
+        <p>{WINDOWS_REQUIREMENTS}</p>
+      </div>
+      <div className="download-options">
+        {release && (
+          <p className="release-meta"><span className="version">v{release.version}</span>
+            {release.publishedAt && <time dateTime={release.publishedAt}>{formatDate(release.publishedAt)}</time>}
+          </p>
+        )}
+        {release?.installer && <DownloadRow title="Windows installer" description="Recommended for most users." asset={release.installer} />}
+        {release?.portable && <DownloadRow title="Portable version" description="Run the executable directly." asset={release.portable} />}
+        {!release?.installer && !release?.portable && (
+          <div className="download-fallback">
+            <p>See GitHub for available Windows downloads.</p>
+            <a className="button button-primary" href={RELEASES_URL}>Open GitHub Releases <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
-        </Reveal>
+        )}
+        <nav className="download-links" aria-label="Download resources">
+          <Link className="text-link" href="/changelog">Release notes</Link>
+          <a className="text-link" href={RELEASES_URL}>Previous releases</a>
+          <Link className="text-link" href="/install">Install & system requirements</Link>
+          <a className="text-link" href={ISSUES_URL}>GitHub Issues</a>
+        </nav>
       </div>
     </section>
   );
