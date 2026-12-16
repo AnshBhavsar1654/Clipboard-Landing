@@ -131,7 +131,7 @@ export function TransferDemo() {
             }}>Reset</button>
           </div>
         </div>
-        <div className="demo-flow">
+        <div className="demo-flow" data-transfer={busy ? "sending" : received ? "received" : undefined}>
           <form id="demo-send" className="demo-endpoint" onSubmit={send}>
             <div className="demo-endpoint-head">
               <SourceIcon size={20} aria-hidden="true" /> <strong>{source}</strong><span>Sender</span>

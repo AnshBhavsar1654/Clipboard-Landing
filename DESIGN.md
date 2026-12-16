@@ -1,20 +1,30 @@
-﻿# ClipBoardSync website design
+# ClipBoardSync website design
 
-ClipBoardSync is a Windows utility for sharing your clipboard over your own network. Put the Windows download and the real interfaces within the first desktop viewport.
+ClipBoardSync is a Windows utility for sharing your clipboard over your own network. The hero brings together the Windows download and genuine captures of both ends of a transfer.
 
 ## Composition
 
-- Use a normal header with a shared content edge, a rule below it and a compact download link.
-- Set the hero in two columns. Put the headline and download on the left. Stage genuine Windows and phone captures on a solid cobalt field on the right. Each device has a caption. The open space between the devices gives the two interfaces a clear reading order.
-- Follow the hero with a browser-only transfer demo. Compose its two endpoints around the send action. Use the same text, image and file vocabulary as the app.
-- Organize the product tour around three tasks. Alternate the visual alignment and use full-width rules to separate the stories.
-- Give setup its own numbered sequence. Follow it with a simple local-network diagram and the LAN encryption disclosure. Close with a divider-based FAQ, release rows and a compact footer.
+- Align the navigation, hero, tour and documentation to the same 1200px content width. Put the hero copy at left and a graphite screenshot stage at right. A thin vermilion line joins the linked Windows and phone captions below the captures.
+- Give the browser demo a full-width graphite section in both themes. Treat the simulation as one utility window with a shared toolbar, two endpoints and a clear send action.
+- Alternate the tour’s copy and screenshot positions on the page background. Mount each capture on a neutral surface and set its caption apart with a fine rule.
+- Follow the tour with setup, the network diagram, the LAN encryption disclosure and the FAQ. Close with a light download section in both themes so the release choices have a distinct surface.
 
 ## Visual system
 
-Use Geist throughout and Geist Mono for shortcuts, version numbers and step indices. Hero type caps at 72px with a compact line height. Body copy runs at 16–18px. Align major sections to a 1200px content width with gutters that scale down on mobile.
+Use Inter for headings, body, labels and controls. Use Geist Mono for keycaps, versions, file sizes, step numbers and transfer progress. Set the hero in semibold with compact line spacing. Use 16–18px for body copy, with tighter measures near the screenshots.
 
-The base palette is paper (#F8F7F4), white (#FFFFFF), ink (#191919), secondary ink (#5A5A60) and cobalt (#3459D4). Dark mode uses neutral grays and a lighter cobalt for readable links and controls. Reserve green and amber for functional states. Use thin dividers and 6–10px control corners. The phone frame and depth on product windows are part of the product presentation.
+| Role | Light | Dark |
+| --- | --- | --- |
+| Page | #F5F5F7 | #101113 |
+| Surface | #FFFFFF | #191B1F |
+| Secondary surface | #E8E9ED | #24272C |
+| Text | #17181C | #F5F5F5 |
+| Secondary text | #62666F | #A1A5AD |
+| Brand accent | #D43B2D | #FF6B5B |
+| Primary action | #17181C | #F5F5F5 |
+| Divider | #DADCE2 | #30333A |
+
+Download actions use monochromatic fills. Use vermilion for the clipboard mark, the screenshot connector, focus, selected modes and transfer status. Use deeper #A82B20 for small vermilion text in light mode. A separate control border gives inputs and outlined buttons enough contrast while dividers stay quiet. Keep corners compact and reserve shadows for genuine product captures.
 
 ## Interaction and content
 

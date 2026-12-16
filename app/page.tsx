@@ -26,14 +26,20 @@ export default async function Home() {
   return (
     <>
       <Nav />
-      <main id="main" tabIndex={-1} className="wrap">
-        <Hero release={release} />
-        <TransferDemo />
-        <Features />
-        <HowItWorks />
-        <Privacy />
-        <Faq />
-        <DownloadCta release={release} />
+      <main id="main" tabIndex={-1}>
+        <div className="wrap"><Hero release={release} /></div>
+        <div className="demo-band">
+          <div className="wrap"><TransferDemo /></div>
+        </div>
+        <div className="wrap">
+          <Features />
+          <HowItWorks />
+          <Privacy />
+          <Faq />
+        </div>
+        <div className="download-band">
+          <div className="wrap"><DownloadCta release={release} /></div>
+        </div>
       </main>
       <Footer />
       <script

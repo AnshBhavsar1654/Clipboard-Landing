@@ -1,6 +1,6 @@
 # ClipBoardSync website
 
-The product site and Windows download page for [ClipBoardSync](https://github.com/AnshBhavsar1654/Clipboard-Sync), built with Next.js App Router, TypeScript, Tailwind CSS v4, Geist and Phosphor icons.
+The product site and Windows download page for [ClipBoardSync](https://github.com/AnshBhavsar1654/Clipboard-Sync), built with Next.js App Router, TypeScript, Tailwind CSS v4, Inter, Geist Mono and Phosphor icons.
 
 ## Run locally
 
